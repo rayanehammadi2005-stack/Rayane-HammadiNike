@@ -38,9 +38,11 @@ print("Chrome démarré")
 monpilote.get("https://www.nike.com/")
 
 produit = "veste"
-expected_conditions.presence_of_element_located(
+mazone = WebDriverWait(monpilote, timeout=10).until(
+    expected_conditions.presence_of_element_located(
         (By.XPATH, '//*[@id="gn-search-input"]')
     )
+)
 mazone.send_keys(produit)
 mazone.send_keys(Keys.ENTER) 
 
@@ -54,10 +56,7 @@ listeProduits = WebDriverWait(monpilote, timeout=3).until(expected_conditions.pr
     )
 )
 
-listePrix = WebDriverWait(monpilote, timeout=3).until(expected_conditions.presence_of_all_elements_located(
-    (By.XPATH, '//*[@id="skip-to-products"]/div[*]/div/figure/a[1]')
-)
-)                                                    
+listePrix = WebDriverWait(monpilote, timeout=3).until(expected_conditions.presence_of_all_elements_located((By.XPATH, '//*[@id="skip-to-products"]/div[*]/div/figure/div/div[2]')))                                                 
                                                       
 
 
