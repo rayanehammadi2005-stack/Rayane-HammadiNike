@@ -1,3 +1,4 @@
+from selenium.webdriver.chrome.webdriver import WebDriver
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
@@ -38,13 +39,26 @@ print("Chrome démarré")
 monpilote.get("https://www.nike.com/")
 
 produit = "veste"
+
+try:
+    loupe = WebDriverWait(monpilote, 10).until(
+        expected_conditions.element_to_be_clickable(
+            (By.CSS_SELECTOR, 'button[aria-label="Search"]')
+        )
+    )
+    loupe.click()
+    time.sleep(2)
+except:
+    pass
+
+
 mazone = WebDriverWait(monpilote, timeout=10).until(
-    expected_conditions.presence_of_element_located(
+    expected_conditions.element_to_be_clickable(
         (By.XPATH, '//*[@id="gn-search-input"]')
     )
 )
 mazone.send_keys(produit)
-mazone.send_keys(Keys.ENTER) 
+mazone.send_keys(Keys.ENTER)
 
 
 # //*[@id="skip-to-products"]/div[1]/div/figure/a[1]
